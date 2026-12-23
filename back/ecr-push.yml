@@ -18,7 +18,7 @@ jobs:
         with:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: ap-northeast-2
+          aws-region: ap-southeast-2
 
       - name: Login to Amazon ECR
         uses: aws-actions/amazon-ecr-login@v2
@@ -91,7 +91,7 @@ jobs:
       # 11. 배포 완료 알림
       - name: Deployment Complete
         run: |
-          echo "🚀 ECS 배포 완료!"
+          echo " ECS 배포 완료!"
           echo "Cluster: ${{ secrets.ECS_CLUSTER_NAME }}"
           echo "Service: ${{ secrets.ECS_SERVICE_NAME }}"
           echo "Image: ${{ steps.image.outputs.image_uri }}"
